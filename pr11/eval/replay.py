@@ -65,7 +65,9 @@ def order(base: str, request_id: str, client: str, fresh: bool, timeout: float) 
     while True:
         status, body, headers = api(base, "POST", "/api/drafts",
                                     {"request_id": request_id, "client": client, "fresh": fresh})
-        if status == 429:
+        # 429 через денний бюджет чекати нема сенсу (Retry-After — до
+        # півночі): це результат замовлення, а не тимчасова відмова.
+        if status == 429 and (body.get("error") or {}).get("kind") != "budget":
             wait = float(headers.get("Retry-After") or 5)
             print(f"  429 для {request_id}: чекаю {wait:.0f} с", file=sys.stderr)
             time.sleep(wait)
