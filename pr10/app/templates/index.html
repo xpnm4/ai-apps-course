@@ -245,7 +245,7 @@
     head.append(el('strong', '', `Чернетка ${current.id}`));
     head.append(el('span', 'muted', `звернення ${current.requestId}`));
     head.append(badge(current.status));
-    if (info.attempt) head.append(el('span', 'muted', `спроба ${info.attempt}`));
+    if (info.attempt) head.append(el('span', 'muted', info.max_attempts ? `спроба ${info.attempt} з ${info.max_attempts}` : `спроба ${info.attempt}`));
     if (info.provider) head.append(el('span', 'muted', `${info.provider}${info.model ? ` / ${info.model}` : ''}`));
     if (info.provider === 'mock') head.append(el('span', 'badge mock', 'підставний провайдер'));
     if (info.fallback) head.append(el('span', 'badge fallback', 'запасний варіант'));
@@ -313,6 +313,13 @@
     source.addEventListener('status', (e) => {
       const data = JSON.parse(e.data || '{}');
       if (data.status) current.status = data.status;
+      if (data.reset) {
+        // Спроба обірвалася посеред потоку, шлюз почав заново: старий текст
+        // прибираємо, щоб не склеїти дві різні відповіді.
+        current.text = '';
+        current.firstAt = null;
+        if (!current.edited) textarea.value = '';
+      }
       renderHead(data);
       setControls();
       logLine(`status ${JSON.stringify(data)}`);
@@ -358,9 +365,8 @@
     });
     source.addEventListener('cancelled', (e) => {
       logLine('cancelled');
-      renderHead({ detail: current.text ? 'текст нижче — те, що встигло прийти' : '' });
       finish('cancelled');
-      renderHead({});
+      renderHead({ detail: current.text ? 'текст нижче — те, що встигло прийти до скасування' : '' });
     });
     source.onopen = () => { if (current.errors) logLine('зʼєднання відновлено'); };
     // Події, яких сторінка не знає, — у журнал як є.
@@ -376,6 +382,7 @@
     div.append(el('div', '', `${KIND_TEXT[error.kind] || error.kind || 'Збій'}: ${error.message || ''}`));
     const hint = el('div', 'muted', error.retryable ? 'Збій тимчасовий — можна повторити.' : 'Повтор, найімовірніше, не допоможе.');
     div.append(hint);
+    if (current && current.text) div.append(el('div', '', 'Текст вище неповний — відповідь обірвалася, не надсилайте його клієнтові.'));
     if (error.retryable) {
       const again = el('button', 'secondary', 'Повторити');
       again.type = 'button';
@@ -412,6 +419,8 @@
   draftButton.addEventListener('click', async () => {
     const requestId = requestSelect.value;
     if (!requestId) return;
+    // Нова чернетка замінить відредаговану на сторінці — так само, як «Повторити».
+    if (current && current.edited && !confirm('Ви редагували чернетку. Замовити нову й втратити правки?')) return;
     draftButton.disabled = true;
     try { await createDraft(requestId); }
     catch (err) {
