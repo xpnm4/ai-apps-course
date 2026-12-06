@@ -71,3 +71,11 @@ pr10/eval/findings.md
 pr10/eval/results_*.json
 pr10/eval/results_*.txt
 pr10/eval/logs/
+
+# Журнали, стан, висновки й результати перевірки (ПР11)
+pr11/logs/
+pr11/state/
+pr11/eval/findings.md
+pr11/eval/replay-*.json
+pr11/eval/results_*
+pr11/eval/logs/
