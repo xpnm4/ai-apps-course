@@ -35,3 +35,9 @@ pr4/compare/results_*.json
 *.swp
 .DS_Store
 Thumbs.db
+
+# Збудований індекс і власний набір запитів (ПР5): індекс відтворюється
+# командою python ingest.py
+pr5/index/
+pr5/compare/queries.json
+pr5/compare/findings.md
