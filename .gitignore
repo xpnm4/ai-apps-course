@@ -41,3 +41,16 @@ Thumbs.db
 pr5/index/
 pr5/compare/queries.json
 pr5/compare/findings.md
+
+# Індекс і власний набір питань (ПР6): індекс відтворюється командою
+# python ingest.py
+pr6/index/
+pr6/eval/questions.json
+pr6/eval/findings.md
+pr6/eval/results_*.json
+
+# Власні зразки, результати прогону й висновки (ПР7): власні знімки можуть
+# містити персональні дані
+pr7/samples/own/
+pr7/eval/findings.md
+pr7/eval/results_*.json
