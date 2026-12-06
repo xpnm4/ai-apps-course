@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Детекція обʼєктів</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 50rem; margin: 2rem auto; padding: 0 1rem; }
+    form { display: flex; gap: .7rem; align-items: center; margin: 1.2rem 0; flex-wrap: wrap; }
+    button { padding: .5rem 1rem; font-size: 1rem; cursor: pointer; }
+    canvas { max-width: 100%; border: 1px solid #ccc; display: none; }
+    table { border-collapse: collapse; margin-top: 1rem; }
+    th, td { border: 1px solid #ccc; padding: .3rem .6rem; text-align: left; }
+    .error { color: #b00020; }
+  </style>
+</head>
+<body>
+  <h1>Детекція обʼєктів</h1>
+
+  <form id="detect-form">
+    <input id="image" type="file" accept="image/*">
+    <label>Поріг:
+      <input id="conf" type="range" min="0.05" max="0.95" step="0.05" value="0.25">
+      <span id="conf-value">0.25</span>
+    </label>
+    <button type="submit">Знайти обʼєкти</button>
+  </form>
+
+  <p id="status"></p>
+  <canvas id="canvas"></canvas>
+  <div id="table"></div>
+
+  <script>
+    const form = document.getElementById('detect-form');
+    const statusEl = document.getElementById('status');
+    const canvas = document.getElementById('canvas');
+    const tableEl = document.getElementById('table');
+    const confInput = document.getElementById('conf');
+
+    confInput.oninput = () => {
+      document.getElementById('conf-value').textContent = confInput.value;
+    };
+
+    function drawBoxes(file, objects) {
+      const img = new Image();
+      img.onload = () => {
+        canvas.width = img.width;
+        canvas.height = img.height;
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0);
+        ctx.lineWidth = Math.max(2, img.width / 300);
+        ctx.font = Math.max(14, img.width / 50) + 'px sans-serif';
+        for (const o of objects) {
+          const b = o.box;
+          ctx.strokeStyle = '#00c853';
+          ctx.strokeRect(b.x1, b.y1, b.x2 - b.x1, b.y2 - b.y1);
+          const text = o.class + ' ' + o.confidence.toFixed(2);
+          const w = ctx.measureText(text).width + 6;
+          const h = parseInt(ctx.font) + 4;
+          ctx.fillStyle = '#00c853';
+          ctx.fillRect(b.x1, Math.max(0, b.y1 - h), w, h);
+          ctx.fillStyle = '#000';
+          ctx.fillText(text, b.x1 + 3, Math.max(h - 4, b.y1 - 4));
+        }
+        canvas.style.display = 'block';
+      };
+      img.src = URL.createObjectURL(file);
+    }
+
+    function showTable(objects) {
+      if (objects.length === 0) {
+        tableEl.innerHTML = '<p>Обʼєктів не знайдено.</p>';
+        return;
+      }
+      let html = '<table><tr><th>#</th><th>Клас</th><th>Впевненість</th><th>Рамка (x1, y1, x2, y2)</th></tr>';
+      objects.forEach((o, i) => {
+        const b = o.box;
+        html += `<tr><td>${i + 1}</td><td>${o.class}</td><td>${(o.confidence * 100).toFixed(1)}%</td>` +
+                `<td>${b.x1}, ${b.y1}, ${b.x2}, ${b.y2}</td></tr>`;
+      });
+      tableEl.innerHTML = html + '</table>';
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      const file = document.getElementById('image').files[0];
+      if (!file) {
+        statusEl.className = 'error';
+        statusEl.textContent = 'Оберіть файл';
+        return;
+      }
+
+      const data = new FormData();
+      data.append('image', file);
+
+      statusEl.className = '';
+      statusEl.textContent = 'Обробка…';
+      tableEl.innerHTML = '';
+      canvas.style.display = 'none';
+
+      try {
+        const response = await fetch('/api/detect?confidence=' + confInput.value, { method: 'POST', body: data });
+        const payload = await response.json();
+
+        if (!response.ok) {
+          statusEl.className = 'error';
+          let msg = payload.error;
+          if (!msg) msg = 'некоректний запит (' + response.status + ')';
+          statusEl.textContent = 'Помилка: ' + msg;
+          return;
+        }
+
+        statusEl.textContent = `Знайдено обʼєктів: ${payload.count}, час inference: ${payload.inference_ms} мс`;
+        drawBoxes(file, payload.objects);
+        showTable(payload.objects);
+      } catch (error) {
+        statusEl.className = 'error';
+        statusEl.textContent = 'Не вдалося звернутися до сервера.';
+      }
+    });
+  </script>
+</body>
+</html>
