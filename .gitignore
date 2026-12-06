@@ -65,3 +65,9 @@ pr9/eval/requests.json
 pr9/eval/findings.md
 pr9/eval/results_*.json
 pr9/eval/runs_*/
+
+# Висновки, результати й журнали перевірки (ПР10)
+pr10/eval/findings.md
+pr10/eval/results_*.json
+pr10/eval/results_*.txt
+pr10/eval/logs/
