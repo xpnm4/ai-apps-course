@@ -54,3 +54,8 @@ pr6/eval/results_*.json
 pr7/samples/own/
 pr7/eval/findings.md
 pr7/eval/results_*.json
+
+# Власний набір питань, результати й висновки (ПР8)
+pr8/eval/questions.json
+pr8/eval/findings.md
+pr8/eval/results_*.json
