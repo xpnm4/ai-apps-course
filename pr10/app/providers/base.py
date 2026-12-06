@@ -54,6 +54,9 @@ class Result:
     `provider` — назва провайдера, `model` — модель, яка насправді
     відповіла (у запасному варіанті вона може відрізнятися від
     замовленої). `usage` — токени, якщо провайдер їх повернув.
+
+    Останні три поля заповнює шлюз: скільки було спроб, чи це запасний
+    варіант і через скільки секунд прийшов перший фрагмент.
     """
 
     text: str
@@ -62,6 +65,9 @@ class Result:
     usage: dict | None = None
     finish_reason: str | None = None
     elapsed: float | None = None
+    attempts: int = 1
+    fallback: bool = False
+    first_token: float | None = None
 
 
 class ProviderError(Exception):
