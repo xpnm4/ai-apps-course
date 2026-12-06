@@ -59,6 +59,9 @@ class Result:
     замовленої). `usage` — токени, якщо провайдер їх повернув.
     `cost` — вартість у доларах за `app/costs.py`, `cost_estimated` —
     чи це оцінка без `usage`. `cached` — результат з кешу.
+
+    Останні три поля (з ПР10) заповнює шлюз: скільки було спроб, чи це
+    запасний варіант і через скільки секунд прийшов перший фрагмент.
     """
 
     text: str
@@ -70,6 +73,9 @@ class Result:
     cost: float | None = None
     cost_estimated: bool = False
     cached: bool = False
+    attempts: int = 1
+    fallback: bool = False
+    first_token: float | None = None
 
 
 class ProviderError(Exception):

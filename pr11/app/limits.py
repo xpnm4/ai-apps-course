@@ -1,13 +1,4 @@
-"""Заготовка з ПР10. Замініть цей файл своїм `pr10/app/limits.py`.
-
-У ПР11 обмеження частоти не змінюється. Єдине доповнення на ваш розсуд
-— запис відмов у журнал (наприклад, `rate_limit.rejected` з клієнтом і
-`retry_after`), щоб аналіз бачив, хто впирається в ліміт. На час
-прогону `eval/replay.py` ліміт у `.env` підніміть.
-
-Нижче — заготовка ПР10 без змін.
-
-Обмеження частоти звертань до власного API.
+"""Обмеження частоти звертань до власного API.
 
 Ліміт провайдера — спільний на весь застосунок: якщо один користувач
 сторінки натисне «скласти чернетку» двадцять разів за хвилину, 429 від
@@ -33,13 +24,28 @@
   відхилено з іншої причини) і чи рахувати запити, які провалилися.
 """
 
+import logging
+import math
 import os
+import threading
+import time
+from collections import deque
 
 from dotenv import load_dotenv
 
+from . import telemetry
+
 load_dotenv()
 
+log = logging.getLogger("app.limits")
+
 PER_MINUTE = int(os.getenv("RATE_LIMIT_PER_MINUTE", "10"))
+WINDOW = 60.0
+
+# Ковзне вікно: для кожного клієнта — моменти прийнятих замовлень за
+# останні WINDOW секунд.
+_hits: dict[str, deque] = {}
+_lock = threading.Lock()
 
 
 class RateLimited(Exception):
@@ -52,12 +58,36 @@ class RateLimited(Exception):
 
 def settings() -> dict:
     """Чинні обмеження — для сторінки."""
-    return {"per_minute": PER_MINUTE}
+    return {"per_minute": PER_MINUTE, "window": WINDOW}
 
 
-def acquire(client: str) -> None:
+def acquire(client: str, now: float | None = None) -> None:
     """Зарахувати одне звертання клієнта або підняти `RateLimited`.
 
     Викликається веб-рівнем перед створенням кожної чернетки.
+
+    Ковзне вікно: рахуються замовлення за останні 60 с. Якщо їх уже
+    `PER_MINUTE`, `retry_after` — коли звільниться найстаріше місце
+    (округлено вгору), тож повтор через указаний час точно пройде.
+    Зараховуються всі прийняті замовлення, навіть ті, що потім
+    провалилися у провайдера: виклик до моделі вже відбувся.
+    Відхилене замовлення не зараховується.
     """
-    raise NotImplementedError("acquire ще не реалізовано")
+    now = time.monotonic() if now is None else now
+    with _lock:
+        hits = _hits.setdefault(client, deque())
+        while hits and hits[0] <= now - WINDOW:
+            hits.popleft()
+        if len(hits) >= PER_MINUTE:
+            retry_after = max(1, math.ceil(hits[0] + WINDOW - now))
+            # Хто впирається в ліміт — видно в аналізі журналу.
+            telemetry.event(log, logging.WARNING, "rate_limit.rejected", client=client, retry_after=retry_after,
+                            limit=PER_MINUTE)
+            raise RateLimited(retry_after)
+        hits.append(now)
+
+
+def reset() -> None:
+    """Очистити лічильники (для тестів)."""
+    with _lock:
+        _hits.clear()
