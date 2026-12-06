@@ -130,6 +130,7 @@
       const error = new Error(describeError(data, response.status, response.headers.get('X-Request-ID')));
       error.status = response.status;
       error.retryAfter = response.headers.get('Retry-After');
+      error.kind = data && data.error ? data.error.kind : null;
       error.requestId = response.headers.get('X-Request-ID');
       throw error;
     }
@@ -198,7 +199,7 @@
         usageBox.append(el('strong', '', `сьогодні${b.day ? ` (${b.day})` : ''}: ${money(spent)} з ${money(limit)}`
           + (share !== null ? ` (${Math.round(share * 100)} %)` : '')));
         if (typeof b.remaining === 'number') usageBox.append(el('span', '', `залишок ${money(b.remaining)}`));
-        if (b.exceeded) usageBox.append(el('span', 'badge failed', `ліміт вичерпано${b.resets_at ? `, відновиться ${b.resets_at}` : ''}`));
+        if (b.exceeded) usageBox.append(el('span', 'badge failed', `ліміт вичерпано${b.resets_at ? `, відновиться о ${resetTime(b.resets_at)}` : ''}`));
         else if (b.warning) usageBox.append(el('span', 'badge fallback', 'бюджет закінчується'));
       }
       if (c.pending) {
@@ -317,7 +318,7 @@
     head.append(el('strong', '', `Чернетка ${current.id}`));
     head.append(el('span', 'muted', `звернення ${current.requestId}`));
     head.append(badge(current.status));
-    if (info.attempt) head.append(el('span', 'muted', `спроба ${info.attempt}`));
+    if (info.attempt) head.append(el('span', 'muted', info.max_attempts ? `спроба ${info.attempt} з ${info.max_attempts}` : `спроба ${info.attempt}`));
     if (info.provider) head.append(el('span', 'muted', `${info.provider}${info.model ? ` / ${info.model}` : ''}`));
     if (info.provider === 'mock') head.append(el('span', 'badge mock', 'підставний провайдер'));
     if (info.fallback) head.append(el('span', 'badge fallback', 'запасний варіант'));
@@ -391,6 +392,13 @@
     source.addEventListener('status', (e) => {
       const data = JSON.parse(e.data || '{}');
       if (data.status) current.status = data.status;
+      if (data.reset) {
+        // Спроба обірвалася посеред потоку, шлюз почав заново: старий текст
+        // прибираємо, щоб не склеїти дві різні відповіді.
+        current.text = '';
+        current.firstAt = null;
+        if (!current.edited) textarea.value = '';
+      }
       renderHead(data);
       setControls();
       logLine(`status ${JSON.stringify(data)}`);
@@ -437,9 +445,8 @@
     });
     source.addEventListener('cancelled', (e) => {
       logLine('cancelled');
-      renderHead({ detail: current.text ? 'текст нижче — те, що встигло прийти' : '' });
       finish('cancelled');
-      renderHead({});
+      renderHead({ detail: current.text ? 'текст нижче — те, що встигло прийти до скасування' : '' });
     });
     source.onopen = () => { if (current.errors) logLine('зʼєднання відновлено'); };
     // Події, яких сторінка не знає, — у журнал як є.
@@ -457,6 +464,7 @@
     const hint = el('div', 'muted', error.retryable ? 'Збій тимчасовий — можна повторити.'
       : (error.kind === 'budget' ? 'Повтор не допоможе до відновлення ліміту.' : 'Повтор, найімовірніше, не допоможе.'));
     div.append(hint);
+    if (current && current.text) div.append(el('div', '', 'Текст вище неповний — відповідь обірвалася, не надсилайте його клієнтові.'));
     if (error.retryable) {
       const again = el('button', 'secondary', 'Повторити');
       again.type = 'button';
@@ -470,6 +478,19 @@
   function showError(message) {
     resultBox.innerHTML = '';
     resultBox.append(el('div', 'box error', message));
+  }
+
+  // Для ліміту частоти — «через N с»; для бюджету час відновлення вже є в
+  // повідомленні, а «через 22000 с» операторові нічого не каже.
+  function retryHint(err) {
+    if (!err.retryAfter || err.kind === 'budget') return '';
+    return ` Повторіть через ${err.retryAfter} с.`;
+  }
+
+  // «2026-12-07T00:00:00+02:00» → «00:00 07.12».
+  function resetTime(iso) {
+    const m = /^(\d{4})-(\d{2})-(\d{2})T(\d{2}:\d{2})/.exec(iso || '');
+    return m ? `${m[4]} ${m[3]}.${m[2]}` : (iso || '');
   }
 
   async function createDraft(requestId, fresh) {
@@ -488,17 +509,19 @@
   async function regenerate(requestId) {
     if (current && current.edited && !confirm('Ви редагували чернетку. Замовити нову й втратити правки?')) return;
     try { await createDraft(requestId, true); }
-    catch (err) { showError(err.message + (err.retryAfter ? ` Повторіть через ${err.retryAfter} с.` : '')); }
+    catch (err) { showError(err.message + retryHint(err)); }
   }
 
   draftButton.addEventListener('click', async () => {
     const requestId = requestSelect.value;
     if (!requestId) return;
+    // Нова чернетка замінить відредаговану на сторінці — так само, як «Повторити».
+    if (current && current.edited && !confirm('Ви редагували чернетку. Замовити нову й втратити правки?')) return;
     draftButton.disabled = true;
     try { await createDraft(requestId, false); }
     catch (err) {
       showError(err.message === 'Failed to fetch' ? 'Не вдалося звʼязатися із застосунком.'
-        : err.message + (err.retryAfter ? ` Повторіть через ${err.retryAfter} с.` : ''));
+        : err.message + retryHint(err));
       draftButton.disabled = false;
     }
   });
