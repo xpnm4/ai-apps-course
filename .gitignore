@@ -21,6 +21,11 @@ __pycache__/
 pr2/eval/images/
 pr2/eval/expected.json
 
+# Власний набір звернень і висновки (ПР3)
+pr3/compare/requests.json
+pr3/compare/findings.md
+pr3/compare/results_*.json
+
 # Редактори та ОС
 .vscode/
 .idea/
