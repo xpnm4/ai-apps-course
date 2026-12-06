@@ -42,6 +42,7 @@ import datetime
 import json
 import logging
 import os
+import re
 import sys
 import uuid
 from pathlib import Path
@@ -128,3 +129,53 @@ def setup() -> None:
     # з проміжного шару; вимикаємо, щоб у консолі не було двох рядків
     # на кожен запит.
     logging.getLogger("uvicorn.access").disabled = True
+
+
+# ---------------------------------------------------------------- що пишемо
+
+# Поля, які можуть потрапити в журнал. Усе інше `event()` відкидає і
+# записує лише назву відкинутого поля — щоб помилка в коді не винесла в
+# журнал текст звернення, факти чи ключ. Імен, номерів замовлень, тексту
+# клієнта й чернетки тут немає і не буде: лише ідентифікатори, числа,
+# види збоїв.
+ALLOWED = {
+    # хто і що
+    "request_id", "draft_id", "sample_id", "client", "fresh", "prompt_version", "prompt_hash",
+    "prompt_chars", "facts",
+    # спроби
+    "attempt", "max_attempts", "attempts", "provider", "model", "fallback", "status", "kind",
+    "retryable", "retry_in", "retry_after", "detail", "queue_wait", "waiting", "first_token",
+    "duration", "text_chars", "finish_reason", "warnings",
+    # токени й гроші
+    "tokens_in", "tokens_out", "cached_tokens", "cost", "cost_estimated", "reserved",
+    # кеш
+    "cached", "cache_key", "age", "saved_cost", "entries", "waited",
+    # бюджет
+    "day", "spent", "limit", "remaining", "share", "resets_at",
+    # HTTP
+    "method", "path", "duration_ms", "http_status", "error_kind",
+}
+
+# Схоже на ключ доступу чи токен: довгий рядок без пробілів.
+_SECRET = re.compile(r"[A-Za-z0-9_\-]{30,}")
+
+
+def scrub(text: str | None, limit: int = 200) -> str | None:
+    """Технічний опис збою для журналу: без ключа й обрізаний."""
+    if text is None:
+        return None
+    key = os.getenv("LLM_API_KEY")
+    if key:
+        text = text.replace(key, "***")
+    return _SECRET.sub("***", str(text))[:limit]
+
+
+def event(logger: logging.Logger, level: int, name: str, **fields) -> None:
+    """Записати подію `name` лише з дозволеними полями. `None` не пишемо."""
+    clean = {k: v for k, v in fields.items() if k in ALLOWED and v is not None}
+    dropped = sorted(k for k in fields if k not in ALLOWED)
+    if dropped:
+        clean["dropped"] = dropped
+    if "detail" in clean:
+        clean["detail"] = scrub(clean["detail"])
+    logger.log(level, name, extra=clean)
