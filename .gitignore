@@ -59,3 +59,9 @@ pr7/eval/results_*.json
 pr8/eval/questions.json
 pr8/eval/findings.md
 pr8/eval/results_*.json
+# Стан звернень, власний набір, результати й висновки (ПР9)
+pr9/runs/
+pr9/eval/requests.json
+pr9/eval/findings.md
+pr9/eval/results_*.json
+pr9/eval/runs_*/
