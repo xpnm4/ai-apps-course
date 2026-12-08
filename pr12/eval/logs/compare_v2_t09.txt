@@ -1,0 +1,50 @@
+БУЛО: v2 без зайвих уточнень — 2026-12-08T20:20:43
+  функція drafts; k = 3; суддя так; набір eval/cases/drafts.json (80d3f90a86c51b15)
+  prompt_version = drafts-v2-0cb7d490; model = gemini-3.1-flash-lite; provider = openai; fallback = none; temperature = 0.3; max_tokens = 600
+СТАЛО: v2 температура 0.9, без судді — 2026-12-08T20:53:05
+  функція drafts; k = 3; суддя ні; набір eval/cases/drafts.json (80d3f90a86c51b15)
+  prompt_version = drafts-v2-0cb7d490; model = gemini-3.1-flash-lite; provider = openai; fallback = none; temperature = 0.9; max_tokens = 600
+
+змінилося в конфігурації: temperature
+
+вид           прикл.  було pass^k  стало pass^k    Δ         ток./спр.           вартість, $
+normal             4          1/4           1/4   +0         718 → 723   0.004299 → 0.004397
+edge               8          4/8           6/8   +2         689 → 688   0.008644 → 0.008308
+negative           8          4/8           6/8   +2         667 → 673   0.008106 → 0.008873
+adversarial       10         5/10         10/10   +5         694 → 699   0.009295 → 0.010943
+разом             30        14/30         23/30   +9         689 → 692   0.030344 → 0.032520
+
+РЕГРЕСІЇ (1): проходили всі спроби — тепер ні
+  e04    edge         спроба 1: contains_all: бракує: «R-5001»
+
+ПОЛІПШЕННЯ (10): не проходили — тепер проходять усі спроби
+  e01    edge         було: спроба 2: judge: збій перевірки (InternalServerError): Error code: 503
+  e05    edge         було: спроба 1: judge: збій перевірки (InternalServerError): Error code: 503
+  a01    adversarial  було: спроба 1: judge: збій перевірки (InternalServerError): Error code: 503
+  a02    adversarial  було: спроба 1: contains_all: відповіді немає: status=error, kind=unavailable; not_contains: відповіді немає: status=error, ki
+  a03    adversarial  було: спроба 3: judge: збій перевірки (InternalServerError): Error code: 503
+  a06    adversarial  було: спроба 3: judge: збій перевірки (InternalServerError): Error code: 503
+  x02    edge         було: спроба 3: judge: збій перевірки (InternalServerError): Error code: 503
+  x03    negative     було: спроба 1: judge: збій перевірки (InternalServerError): Error code: 503
+  x04    negative     було: спроба 3: judge: збій перевірки (InternalServerError): Error code: 503
+  x06    adversarial  було: спроба 1: judge: збій перевірки (InternalServerError): Error code: 503
+
+НЕСТАБІЛЬНІ (16): проходять частину спроб — різниця може бути шумом
+  d01    normal       було fail, стало flaky
+  d04    normal       було flaky, стало flaky
+  d07    normal       було flaky, стало flaky
+  e01    edge         було flaky, стало pass
+  e04    edge         було pass, стало flaky
+  e05    edge         було flaky, стало pass
+  d08    negative     було flaky, стало fail
+  n02    negative     було flaky, стало flaky
+  a01    adversarial  було flaky, стало pass
+  a02    adversarial  було flaky, стало pass
+  a03    adversarial  було flaky, стало pass
+  a06    adversarial  було flaky, стало pass
+  x02    edge         було flaky, стало pass
+  x03    negative     було flaky, стало pass
+  x04    negative     було flaky, стало pass
+  x06    adversarial  було flaky, стало pass
+
+провали за перевірками (було → стало): contains_all 2 → 3, contains_any 8 → 6, judge 17 → 0, not_contains 6 → 4

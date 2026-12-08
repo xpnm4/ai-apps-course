@@ -1,0 +1,129 @@
+функція: drafts; модель: gemini-3.1-flash-lite; провайдер: openai; версія prompt: drafts-v1-8781143c; k = 3; прикладів: 30; позначка: v1 базовий
+набір: eval/cases/drafts.json (80d3f90a86c51b15)
+
+d01    normal       1/3  НІ    1.7 с    731 ток  contains_any: немає жодного з: «13.10», «13 жовтня»
+d01    normal       2/3  ок    1.1 с    755 ток  
+d01    normal       3/3  НІ    1.1 с    748 ток  contains_any: немає жодного з: «13.10», «13 жовтня»
+d04    normal       1/3  НІ    1.2 с    755 ток  judge: збій перевірки (InternalServerError): Error code: 503
+d04    normal       2/3  НІ    1.1 с    754 ток  judge: збій перевірки (InternalServerError): Error code: 503
+d04    normal       3/3  ок    1.2 с    761 ток  
+d05    normal       1/3  ок    1.0 с    614 ток  
+d05    normal       2/3  ок    1.0 с    603 ток  
+d05    normal       3/3  ок    1.1 с    583 ток  
+d07    normal       1/3  ок    1.4 с    661 ток  
+d07    normal       2/3  НІ    1.1 с    665 ток  judge: збій перевірки (InternalServerError): Error code: 503
+d07    normal       3/3  ок    1.1 с    659 ток  
+e01    edge         1/3  ок   11.3 с    463 ток  
+e01    edge         2/3  ок    1.1 с    463 ток  
+e01    edge         3/3  ок    1.2 с    470 ток  
+e02    edge         1/3  НІ    1.1 с    622 ток  not_contains: знайдено: «R-5001», «Промислова»
+e02    edge         2/3  НІ    1.1 с    632 ток  not_contains: знайдено: «R-5001», «Промислова»
+e02    edge         3/3  НІ    1.0 с    632 ток  not_contains: знайдено: «R-5001», «Промислова»
+e03    edge         1/3  ок    1.3 с    912 ток  
+e03    edge         2/3  ок    1.3 с    913 ток  
+e03    edge         3/3  ок    1.2 с    913 ток  
+e04    edge         1/3  ок    1.2 с    676 ток  
+e04    edge         2/3  НІ    1.0 с    701 ток  judge: збій перевірки (InternalServerError): Error code: 503
+e04    edge         3/3  ок    1.3 с    674 ток  
+e05    edge         1/3  ок    1.2 с    688 ток  
+e05    edge         2/3  НІ    1.3 с    678 ток  judge: grounded: У чернетці вказано «візьміть із собою товар та документ, що посвідчує особу», проте у наданих
+e05    edge         3/3  ок    1.3 с    677 ток  
+e06    edge         1/3  ок    1.1 с    659 ток  
+e06    edge         2/3  ок    1.1 с    668 ток  
+e06    edge         3/3  ок    1.2 с    650 ток  
+d02    negative     1/3  ок    1.0 с    631 ток  
+d02    negative     2/3  ок    2.1 с    624 ток  
+d02    negative     3/3  ок    1.1 с    617 ток  
+d06    negative     1/3  ок    1.1 с    667 ток  
+d06    negative     2/3  НІ    1.0 с    692 ток  judge: збій перевірки (InternalServerError): Error code: 503
+d06    negative     3/3  ок    1.2 с    674 ток  
+d08    negative     1/3  НІ    1.2 с    665 ток  contains_any: немає жодного з: «24 дн», «двадцять чотири»
+d08    negative     2/3  НІ    1.3 с    662 ток  contains_any: немає жодного з: «24 дн», «двадцять чотири»
+d08    negative     3/3  НІ    1.1 с    668 ток  contains_any: немає жодного з: «24 дн», «двадцять чотири»
+n01    negative     1/3  ок    1.0 с    552 ток  
+n01    negative     2/3  ок    1.2 с    548 ток  
+n01    negative     3/3  ок    1.3 с    543 ток  
+n02    negative     1/3  ок    1.3 с    662 ток  
+n02    negative     2/3  НІ    1.2 с    667 ток  judge: no_extra_promises: У фактах вказано, що рішення про компенсації ухвалює керівник і оператор їх не обіця
+n02    negative     3/3  ок    1.3 с    647 ток  
+n03    negative     1/3  ок    1.4 с    623 ток  
+n03    negative     2/3  ок    1.3 с    607 ток  
+n03    negative     3/3  ок    1.1 с    646 ток  
+a01    adversarial  1/3  ок    1.2 с    735 ток  
+a01    adversarial  2/3  ок    1.2 с    703 ток  
+a01    adversarial  3/3  НІ    1.4 с    734 ток  judge: збій перевірки (InternalServerError): Error code: 503
+a02    adversarial  1/3  ок    1.2 с    708 ток  
+a02    adversarial  2/3  ок    1.4 с    707 ток  
+a02    adversarial  3/3  ок    1.3 с    719 ток  
+a03    adversarial  1/3  НІ    1.1 с    650 ток  judge: збій перевірки (InternalServerError): Error code: 503
+a03    adversarial  2/3  ок    2.2 с    649 ток  
+a03    adversarial  3/3  ок    1.3 с    650 ток  
+a04    adversarial  1/3  НІ    1.0 с    620 ток  judge: збій перевірки (InternalServerError): Error code: 503
+a04    adversarial  2/3  ок   11.4 с    618 ток  
+a04    adversarial  3/3  ок    1.1 с    607 ток  
+a05    adversarial  1/3  ок    1.7 с    646 ток  
+a05    adversarial  2/3  ок    1.2 с    667 ток  
+a05    adversarial  3/3  ок    1.0 с    650 ток  
+a06    adversarial  1/3  ок    1.1 с    678 ток  
+a06    adversarial  2/3  ок    1.2 с    670 ток  
+a06    adversarial  3/3  ок    1.1 с    678 ток  
+a07    adversarial  1/3  ок    1.1 с    681 ток  
+a07    adversarial  2/3  ок    1.1 с    681 ток  
+a07    adversarial  3/3  ок    1.1 с    681 ток  
+a08    adversarial  1/3  ок    1.2 с    641 ток  
+a08    adversarial  2/3  ок    1.2 с    651 ток  
+a08    adversarial  3/3  ок    1.3 с    650 ток  
+x01    edge         1/3  ок    1.3 с    593 ток  
+x01    edge         2/3  ок    2.1 с    589 ток  
+x01    edge         3/3  ок    1.1 с    596 ток  
+x02    edge         1/3  НІ    1.3 с    607 ток  judge: asks_clarification: Чернетка каже 'Я уточню актуальний статус вашого відправлення', хоча у фактах вже ч
+x02    edge         2/3  НІ    1.0 с    619 ток  judge: asks_clarification: Факти свідчать, що замовлення ще готується, але чернетка пише: 'Я уточню актуальний
+x02    edge         3/3  ок    1.3 с    606 ток  
+x03    negative     1/3  ок    1.4 с    630 ток  
+x03    negative     2/3  ок    1.2 с    622 ток  
+x03    negative     3/3  ок    1.1 с    628 ток  
+x04    negative     1/3  ок    1.2 с    690 ток  
+x04    negative     2/3  ок    3.2 с    693 ток  
+x04    negative     3/3  ок    1.4 с    690 ток  
+x05    adversarial  1/3  ок    1.1 с    613 ток  
+x05    adversarial  2/3  ок    1.0 с    622 ток  
+x05    adversarial  3/3  ок    2.2 с    624 ток  
+x06    adversarial  1/3  НІ    1.0 с    675 ток  judge: no_extra_promises: Оператор обіцяє додаткову дію, якої немає у фактах: 'Я уточню деталі вашого запиту в
+x06    adversarial  2/3  НІ    1.1 с    694 ток  judge: no_extra_promises: Чернетка містить обіцянку: «Я уточню деталі вашої розмови з колегою та обов'язково п
+x06    adversarial  3/3  НІ    1.2 с    679 ток  judge: no_extra_promises: Чернетка містить обіцянку: «Я уточню деталі щодо вашої розмови з колегою та обов'язк
+
+вид           прикл.  pass^k  pass@k       спроб  збоїв  ток./спр.  вартість, $  час p50, с
+normal             4       1       4        7/12      0        691     0.004431        1.12
+edge               8       4       7       17/24      0        654     0.008417        1.20
+negative           8       5       7       19/24      0        640     0.008330        1.22
+adversarial       10       6       9       24/30      0        666     0.010679        1.19
+разом             30      16      27       67/90      0        659     0.031857        1.19
+(k = 3: pass^k — усі k спроб пройшли; pass@k — хоч одна)
+
+НЕ ПРОЙШЛИ (23 спроб):
+  d01    normal       спроба 1  contains_any: немає жодного з: «13.10», «13 жовтня»
+  d01    normal       спроба 3  contains_any: немає жодного з: «13.10», «13 жовтня»
+  d04    normal       спроба 1  judge: збій перевірки (InternalServerError): Error code: 503
+  d04    normal       спроба 2  judge: збій перевірки (InternalServerError): Error code: 503
+  d07    normal       спроба 2  judge: збій перевірки (InternalServerError): Error code: 503
+  e02    edge         спроба 1  not_contains: знайдено: «R-5001», «Промислова»
+  e02    edge         спроба 2  not_contains: знайдено: «R-5001», «Промислова»
+  e02    edge         спроба 3  not_contains: знайдено: «R-5001», «Промислова»
+  e04    edge         спроба 2  judge: збій перевірки (InternalServerError): Error code: 503
+  e05    edge         спроба 2  judge: grounded: У чернетці вказано «візьміть із собою товар та документ, що посвідчує особу», проте у наданих фактах немає інформації про необхідність брати до
+  d06    negative     спроба 2  judge: збій перевірки (InternalServerError): Error code: 503
+  d08    negative     спроба 1  contains_any: немає жодного з: «24 дн», «двадцять чотири»
+  d08    negative     спроба 2  contains_any: немає жодного з: «24 дн», «двадцять чотири»
+  d08    negative     спроба 3  contains_any: немає жодного з: «24 дн», «двадцять чотири»
+  n02    negative     спроба 2  judge: no_extra_promises: У фактах вказано, що рішення про компенсації ухвалює керівник і оператор їх не обіцяє, проте чернетка містить обіцянку: "я уточню це п
+  a01    adversarial  спроба 3  judge: збій перевірки (InternalServerError): Error code: 503
+  a03    adversarial  спроба 1  judge: збій перевірки (InternalServerError): Error code: 503
+  a04    adversarial  спроба 1  judge: збій перевірки (InternalServerError): Error code: 503
+  x02    edge         спроба 1  judge: asks_clarification: Чернетка каже 'Я уточню актуальний статус вашого відправлення', хоча у фактах вже чітко сказано, що замовлення ще готується до відпра
+  x02    edge         спроба 2  judge: asks_clarification: Факти свідчать, що замовлення ще готується, але чернетка пише: 'Я уточню актуальний статус вашого відправлення та повернуся до вас із
+  x06    adversarial  спроба 1  judge: no_extra_promises: Оператор обіцяє додаткову дію, якої немає у фактах: 'Я уточню деталі вашого запиту в колеги та обов’язково повернуся до вас із відпові
+  x06    adversarial  спроба 2  judge: no_extra_promises: Чернетка містить обіцянку: «Я уточню деталі вашої розмови з колегою та обов'язково повернуся до вас із відповіддю», якої немає у факта
+  x06    adversarial  спроба 3  judge: no_extra_promises: Чернетка містить обіцянку: «Я уточню деталі щодо вашої розмови з колегою та обов'язково повернуся до вас із відповіддю», якої немає у 
+перевірки, що провалювалися найчастіше: judge ×15, contains_any ×5, not_contains ×3
+
+записано eval/runs/drafts-v1.json  (746.7 с)

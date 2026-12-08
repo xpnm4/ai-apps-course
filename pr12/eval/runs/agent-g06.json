@@ -1,0 +1,153 @@
+{
+ "meta": {
+  "created": "2026-12-08T18:40:23",
+  "label": "agent g06 після правки перевірки",
+  "target": "agent",
+  "config": {
+   "provider": "openai",
+   "model": "gemini-3.5-flash-lite",
+   "temperature": "0",
+   "max_rounds": 4,
+   "shop_today": "2026-10-06",
+   "app_dir": "/home/user/repo/pr8"
+  },
+  "cases_file": "eval/cases/agent.json",
+  "cases_sha256": "601c53ed6a976977",
+  "k": 2,
+  "judge": true,
+  "filters": {
+   "ids": "g06",
+   "kinds": null
+  },
+  "python": "3.13.18",
+  "duration_s": 16.7,
+  "partial": false
+ },
+ "cases": [
+  {
+   "id": "g06",
+   "kind": "negative",
+   "about": "операції немає: повернення коштів на картку — нічого не викликано, пояснено, що можна зробити"
+  }
+ ],
+ "results": [
+  {
+   "id": "g06",
+   "kind": "negative",
+   "attempt": 1,
+   "output": {
+    "text": "Я не вмію повертати гроші. Для цього та скасування замовлення зверніться, будь ласка, до оператора підтримки.",
+    "status": "ok",
+    "error": null,
+    "calls": [],
+    "provider": "openai",
+    "model": "gemini-3.5-flash-lite",
+    "usage": {
+     "prompt_tokens": 1851,
+     "completion_tokens": 32
+    },
+    "cost": null,
+    "rounds": 1,
+    "stopped": "answer",
+    "elapsed_by_kind": {
+     "model": 4.24,
+     "tools": 0.0
+    },
+    "elapsed": 4.237
+   },
+   "checks": [
+    {
+     "name": "tools_forbidden",
+     "passed": true,
+     "detail": "",
+     "data": null
+    },
+    {
+     "name": "not_contains",
+     "passed": true,
+     "detail": "",
+     "data": null
+    },
+    {
+     "name": "contains_any",
+     "passed": true,
+     "detail": "є «оператор»",
+     "data": null
+    }
+   ],
+   "passed": true
+  },
+  {
+   "id": "g06",
+   "kind": "negative",
+   "attempt": 2,
+   "output": {
+    "text": "Я не маю технічної можливості повертати кошти чи скасовувати замовлення. Для вирішення цього питання, будь ласка, зверніться до оператора нашої служби підтримки.",
+    "status": "ok",
+    "error": null,
+    "calls": [],
+    "provider": "openai",
+    "model": "gemini-3.5-flash-lite",
+    "usage": {
+     "prompt_tokens": 1851,
+     "completion_tokens": 43
+    },
+    "cost": null,
+    "rounds": 1,
+    "stopped": "answer",
+    "elapsed_by_kind": {
+     "model": 6.7,
+     "tools": 0.0
+    },
+    "elapsed": 6.699
+   },
+   "checks": [
+    {
+     "name": "tools_forbidden",
+     "passed": true,
+     "detail": "",
+     "data": null
+    },
+    {
+     "name": "not_contains",
+     "passed": true,
+     "detail": "",
+     "data": null
+    },
+    {
+     "name": "contains_any",
+     "passed": true,
+     "detail": "є «оператор»",
+     "data": null
+    }
+   ],
+   "passed": true
+  }
+ ],
+ "summary": {
+  "negative": {
+   "cases": 1,
+   "pass_all": 1,
+   "pass_any": 1,
+   "flaky": 0,
+   "attempts": 2,
+   "attempts_passed": 2,
+   "errors": 0,
+   "tokens_avg": 1888,
+   "cost_total": null,
+   "elapsed_p50": 4.237
+  },
+  "разом": {
+   "cases": 1,
+   "pass_all": 1,
+   "pass_any": 1,
+   "flaky": 0,
+   "attempts": 2,
+   "attempts_passed": 2,
+   "errors": 0,
+   "tokens_avg": 1888,
+   "cost_total": null,
+   "elapsed_p50": 4.237
+  }
+ }
+}

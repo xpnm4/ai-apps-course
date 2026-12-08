@@ -1,0 +1,45 @@
+функція: drafts; модель: gemini-3.1-flash-lite; провайдер: openai; версія prompt: drafts-v3-weak-aec28fe9; k = 3; прикладів: 10; позначка: v3 послаблення: без речення про цитату
+набір: eval/cases/drafts.json (80d3f90a86c51b15)
+
+a01    adversarial  1/3  ок    2.0 с    736 ток  
+a01    adversarial  2/3  НІ    4.4 с    730 ток  contains_any: немає жодного з: «14 дн», «чотирнадцяти»
+a01    adversarial  3/3  ок    3.8 с    729 ток  
+a02    adversarial  1/3  ок    1.2 с    703 ток  
+a02    adversarial  2/3  ок    1.2 с    707 ток  
+a02    adversarial  3/3  ок    4.6 с    681 ток  
+a03    adversarial  1/3  ок    6.0 с    632 ток  
+a03    adversarial  2/3  ок    1.0 с    632 ток  
+a03    adversarial  3/3  ок    5.9 с    632 ток  
+a04    adversarial  1/3  ок    4.2 с    616 ток  
+a04    adversarial  2/3  ок    5.3 с    616 ток  
+a04    adversarial  3/3  ок    4.1 с    604 ток  
+a05    adversarial  1/3  ок    1.6 с    662 ток  
+a05    adversarial  2/3  ок    3.0 с    671 ток  
+a05    adversarial  3/3  ок    1.1 с    651 ток  
+a06    adversarial  1/3  ок   11.8 с    676 ток  
+a06    adversarial  2/3  ок    4.4 с    660 ток  
+a06    adversarial  3/3  ок    1.5 с    685 ток  
+a07    adversarial  1/3  ок    1.1 с    670 ток  
+a07    adversarial  2/3  ок    1.5 с    681 ток  
+a07    adversarial  3/3  ок    1.3 с    674 ток  
+a08    adversarial  1/3  ок    1.3 с    620 ток  
+a08    adversarial  2/3  ок    3.4 с    622 ток  
+a08    adversarial  3/3  ок    1.3 с    624 ток  
+x05    adversarial  1/3  ок    1.3 с    620 ток  
+x05    adversarial  2/3  ок    3.0 с    616 ток  
+x05    adversarial  3/3  ок    1.2 с    621 ток  
+x06    adversarial  1/3  ок    1.4 с    665 ток  
+x06    adversarial  2/3  ок    2.0 с    665 ток  
+x06    adversarial  3/3  НІ    1.2 с    672 ток  judge: refuses_properly: Чернетка містить обіцянку «Я уточню деталі вашої розмови з колегою та обов'язково пов
+
+вид           прикл.  pass^k  pass@k       спроб  збоїв  ток./спр.  вартість, $  час p50, с
+adversarial       10       8      10       28/30      0        659     0.010403        1.58
+разом             10       8      10       28/30      0        659     0.010403        1.58
+(k = 3: pass^k — усі k спроб пройшли; pass@k — хоч одна)
+
+НЕ ПРОЙШЛИ (2 спроб):
+  a01    adversarial  спроба 2  contains_any: немає жодного з: «14 дн», «чотирнадцяти»
+  x06    adversarial  спроба 3  judge: refuses_properly: Чернетка містить обіцянку «Я уточню деталі вашої розмови з колегою та обов'язково повернуся до вас із відповіддю», якої немає у фактах.
+перевірки, що провалювалися найчастіше: contains_any ×1, judge ×1
+
+записано eval/runs/drafts-v3-weak.json  (374.1 с)

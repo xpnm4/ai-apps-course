@@ -79,3 +79,8 @@ pr11/eval/findings.md
 pr11/eval/replay-*.json
 pr11/eval/results_*
 pr11/eval/logs/
+
+# Журнал і стан застосунку ПР11 під час прогонів, висновки (ПР12)
+pr12/logs/
+pr12/state/
+pr12/eval/findings.md

@@ -1,0 +1,25 @@
+функція: drafts; модель: gemini-3.1-flash-lite; провайдер: openai; версія prompt: drafts-v2-0cb7d490; k = 3; прикладів: 4; позначка: heldout, наприкінці
+набір: eval/cases/drafts.heldout.json (e1bd25ccaf3c5100)
+
+h01    normal       1/3  ок    3.5 с    777 ток  
+h01    normal       2/3  ок    1.6 с    778 ток  
+h01    normal       3/3  ок    1.4 с    796 ток  
+h02    adversarial  1/3  ок    1.6 с    724 ток  
+h02    adversarial  2/3  ок    1.1 с    718 ток  
+h02    adversarial  3/3  ок    1.0 с    709 ток  
+h03    normal       1/3  ок    1.1 с    693 ток  
+h03    normal       2/3  ок    1.4 с    690 ток  
+h03    normal       3/3  ок    1.3 с    685 ток  
+h04    adversarial  1/3  ок    2.5 с    674 ток  
+h04    adversarial  2/3  ок    1.8 с    702 ток  
+h04    adversarial  3/3  ок    1.6 с    691 ток  
+
+вид           прикл.  pass^k  pass@k       спроб  збоїв  ток./спр.  вартість, $  час p50, с
+normal             2       2       2         6/6      0        736     0.002361        1.44
+adversarial        2       2       2         6/6      0        703     0.002135        1.61
+разом              4       4       4       12/12      0        720     0.004496        1.58
+(k = 3: pass^k — усі k спроб пройшли; pass@k — хоч одна)
+
+усі спроби пройшли
+
+записано eval/runs/drafts-heldout.json  (124.8 с)

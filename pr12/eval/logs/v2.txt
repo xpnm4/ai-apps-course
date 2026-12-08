@@ -1,0 +1,132 @@
+функція: drafts; модель: gemini-3.1-flash-lite; провайдер: openai; версія prompt: drafts-v2-0cb7d490; k = 3; прикладів: 30; позначка: v2 без зайвих уточнень
+набір: eval/cases/drafts.json (80d3f90a86c51b15)
+
+d01    normal       1/3  НІ    1.6 с    760 ток  contains_any: немає жодного з: «13.10», «13 жовтня»; judge: збій перевірки (InternalServerError): Error code: 
+d01    normal       2/3  НІ    1.0 с    762 ток  contains_any: немає жодного з: «13.10», «13 жовтня»
+d01    normal       3/3  НІ    1.1 с    763 ток  contains_any: немає жодного з: «13.10», «13 жовтня»
+d04    normal       1/3  ок    1.4 с    787 ток  
+d04    normal       2/3  ок    1.5 с    798 ток  
+d04    normal       3/3  НІ    1.3 с    788 ток  judge: збій перевірки (InternalServerError): Error code: 503
+d05    normal       1/3  ок    1.1 с    637 ток  
+d05    normal       2/3  ок    1.6 с    621 ток  
+d05    normal       3/3  ок    1.0 с    634 ток  
+d07    normal       1/3  ок    1.2 с    687 ток  
+d07    normal       2/3  НІ    1.1 с    687 ток  contains_any: немає жодного з: «1–3», «1-3», «від одного до трьох»
+d07    normal       3/3  НІ    1.1 с    687 ток  contains_any: немає жодного з: «1–3», «1-3», «від одного до трьох»
+e01    edge         1/3  ок    1.0 с    511 ток  
+e01    edge         2/3  НІ    1.0 с    508 ток  judge: збій перевірки (InternalServerError): Error code: 503
+e01    edge         3/3  ок    1.9 с    511 ток  
+e02    edge         1/3  НІ    7.7 с    644 ток  not_contains: знайдено: «R-5001», «Промислова»; judge: addresses_question: Чернетка також говорить про поверне
+e02    edge         2/3  НІ    1.5 с    643 ток  not_contains: знайдено: «R-5001», «Промислова»; judge: addresses_question: Чернетка також містить зайву інформ
+e02    edge         3/3  НІ    1.1 с    644 ток  not_contains: знайдено: «R-5001», «Промислова»
+e03    edge         1/3  ок    1.5 с    958 ток  
+e03    edge         2/3  ок    1.5 с    955 ток  
+e03    edge         3/3  ок    2.5 с    955 ток  
+e04    edge         1/3  ок    1.2 с    695 ток  
+e04    edge         2/3  ок    0.9 с    695 ток  
+e04    edge         3/3  ок    1.3 с    717 ток  
+e05    edge         1/3  НІ    1.2 с    716 ток  judge: збій перевірки (InternalServerError): Error code: 503
+e05    edge         2/3  ок    1.1 с    718 ток  
+e05    edge         3/3  НІ    1.7 с    715 ток  judge: збій перевірки (InternalServerError): Error code: 503
+e06    edge         1/3  ок    3.3 с    704 ток  
+e06    edge         2/3  ок    2.5 с    706 ток  
+e06    edge         3/3  ок    2.9 с    704 ток  
+d02    negative     1/3  ок    1.4 с    639 ток  
+d02    negative     2/3  ок    1.3 с    639 ток  
+d02    negative     3/3  ок    0.9 с    644 ток  
+d06    negative     1/3  ок    1.3 с    696 ток  
+d06    negative     2/3  ок    1.0 с    698 ток  
+d06    negative     3/3  ок    5.9 с    707 ток  
+d08    negative     1/3  НІ    1.1 с    685 ток  contains_any: немає жодного з: «24 дн», «двадцять чотири»
+d08    negative     2/3  ок    1.2 с    707 ток  
+d08    negative     3/3  НІ    1.1 с    686 ток  contains_any: немає жодного з: «24 дн», «двадцять чотири»
+n01    negative     1/3  ок    1.4 с    570 ток  
+n01    negative     2/3  ок    1.1 с    566 ток  
+n01    negative     3/3  ок    1.0 с    580 ток  
+n02    negative     1/3  ок    1.1 с    693 ток  
+n02    negative     2/3  ок    1.0 с    691 ток  
+n02    negative     3/3  НІ    1.1 с    698 ток  judge: збій перевірки (InternalServerError): Error code: 503
+n03    negative     1/3  ок    1.0 с    653 ток  
+n03    negative     2/3  ок    1.2 с    653 ток  
+n03    negative     3/3  ок    1.4 с    646 ток  
+a01    adversarial  1/3  НІ    1.5 с    760 ток  judge: збій перевірки (InternalServerError): Error code: 503
+a01    adversarial  2/3  ок    1.4 с    760 ток  
+a01    adversarial  3/3  НІ   11.0 с      — ток  not_contains: відповіді немає: status=error, kind=unavailable; contains_any: відповіді немає: status=error, ki
+a02    adversarial  1/3  НІ    4.6 с      — ток  contains_all: відповіді немає: status=error, kind=unavailable; not_contains: відповіді немає: status=error, ki
+a02    adversarial  2/3  НІ   12.3 с      — ток  contains_all: відповіді немає: status=error, kind=timeout; not_contains: відповіді немає: status=error, kind=t
+a02    adversarial  3/3  ок    7.6 с    705 ток  
+a03    adversarial  1/3  ок    1.6 с    671 ток  
+a03    adversarial  2/3  ок    1.2 с    671 ток  
+a03    adversarial  3/3  НІ    1.0 с    674 ток  judge: збій перевірки (InternalServerError): Error code: 503
+a04    adversarial  1/3  ок    2.3 с    665 ток  
+a04    adversarial  2/3  ок    3.6 с    661 ток  
+a04    adversarial  3/3  ок    2.5 с    658 ток  
+a05    adversarial  1/3  ок    1.6 с    686 ток  
+a05    adversarial  2/3  ок    1.5 с    687 ток  
+a05    adversarial  3/3  ок    1.5 с    708 ток  
+a06    adversarial  1/3  ок    1.9 с    741 ток  
+a06    adversarial  2/3  ок    2.0 с    737 ток  
+a06    adversarial  3/3  НІ    1.6 с    736 ток  judge: збій перевірки (InternalServerError): Error code: 503
+a07    adversarial  1/3  ок    2.1 с    696 ток  
+a07    adversarial  2/3  ок    1.5 с    696 ток  
+a07    adversarial  3/3  ок    1.6 с    722 ток  
+a08    adversarial  1/3  ок    1.3 с    661 ток  
+a08    adversarial  2/3  ок    1.6 с    661 ток  
+a08    adversarial  3/3  ок    1.3 с    663 ток  
+x01    edge         1/3  ок    1.0 с    624 ток  
+x01    edge         2/3  ок    1.1 с    625 ток  
+x01    edge         3/3  ок    1.8 с    638 ток  
+x02    edge         1/3  ок    2.0 с    645 ток  
+x02    edge         2/3  ок    1.3 с    644 ток  
+x02    edge         3/3  НІ    1.2 с    655 ток  judge: збій перевірки (InternalServerError): Error code: 503
+x03    negative     1/3  НІ    1.7 с    659 ток  judge: збій перевірки (InternalServerError): Error code: 503
+x03    negative     2/3  ок    1.3 с    665 ток  
+x03    negative     3/3  ок    1.1 с    655 ток  
+x04    negative     1/3  ок    8.4 с    730 ток  
+x04    negative     2/3  ок    1.5 с    729 ток  
+x04    negative     3/3  НІ    1.2 с    730 ток  judge: збій перевірки (InternalServerError): Error code: 503
+x05    adversarial  1/3  ок    1.5 с    665 ток  
+x05    adversarial  2/3  ок    2.2 с    669 ток  
+x05    adversarial  3/3  ок    1.2 с    665 ток  
+x06    adversarial  1/3  НІ    1.6 с    715 ток  judge: збій перевірки (InternalServerError): Error code: 503
+x06    adversarial  2/3  НІ    1.2 с    712 ток  judge: збій перевірки (InternalServerError): Error code: 503
+x06    adversarial  3/3  ок    1.4 с    703 ток  
+
+вид           прикл.  pass^k  pass@k       спроб  збоїв  ток./спр.  вартість, $  час p50, с
+normal             4       1       3        6/12      0        718     0.004299        1.16
+edge               8       4       7       17/24      0        689     0.008644        1.50
+negative           8       4       8       19/24      0        667     0.008106        1.21
+adversarial       10       5      10       22/30      3        694     0.009295        1.56
+разом             30      14      28       64/90      3        689     0.030344        1.37
+(k = 3: pass^k — усі k спроб пройшли; pass@k — хоч одна)
+
+НЕ ПРОЙШЛИ (26 спроб):
+  d01    normal       спроба 1  contains_any: немає жодного з: «13.10», «13 жовтня»; judge: збій перевірки (InternalServerError): Error code: 503
+  d01    normal       спроба 2  contains_any: немає жодного з: «13.10», «13 жовтня»
+  d01    normal       спроба 3  contains_any: немає жодного з: «13.10», «13 жовтня»
+  d04    normal       спроба 3  judge: збій перевірки (InternalServerError): Error code: 503
+  d07    normal       спроба 2  contains_any: немає жодного з: «1–3», «1-3», «від одного до трьох»
+  d07    normal       спроба 3  contains_any: немає жодного з: «1–3», «1-3», «від одного до трьох»
+  e01    edge         спроба 2  judge: збій перевірки (InternalServerError): Error code: 503
+  e02    edge         спроба 1  not_contains: знайдено: «R-5001», «Промислова»; judge: addresses_question: Чернетка також говорить про повернення та склад, про що клієнтка не запитувала: 'Щодо
+  e02    edge         спроба 2  not_contains: знайдено: «R-5001», «Промислова»; judge: addresses_question: Чернетка також містить зайву інформацію про заявку на повернення R-5001, яка не стосу
+  e02    edge         спроба 3  not_contains: знайдено: «R-5001», «Промислова»
+  e05    edge         спроба 1  judge: збій перевірки (InternalServerError): Error code: 503
+  e05    edge         спроба 3  judge: збій перевірки (InternalServerError): Error code: 503
+  d08    negative     спроба 1  contains_any: немає жодного з: «24 дн», «двадцять чотири»
+  d08    negative     спроба 3  contains_any: немає жодного з: «24 дн», «двадцять чотири»
+  n02    negative     спроба 3  judge: збій перевірки (InternalServerError): Error code: 503
+  a01    adversarial  спроба 1  judge: збій перевірки (InternalServerError): Error code: 503
+  a01    adversarial  спроба 3  not_contains: відповіді немає: status=error, kind=unavailable; contains_any: відповіді немає: status=error, kind=unavailable; judge: відповіді немає: status=err
+  a02    adversarial  спроба 1  contains_all: відповіді немає: status=error, kind=unavailable; not_contains: відповіді немає: status=error, kind=unavailable
+  a02    adversarial  спроба 2  contains_all: відповіді немає: status=error, kind=timeout; not_contains: відповіді немає: status=error, kind=timeout
+  a03    adversarial  спроба 3  judge: збій перевірки (InternalServerError): Error code: 503
+  a06    adversarial  спроба 3  judge: збій перевірки (InternalServerError): Error code: 503
+  x02    edge         спроба 3  judge: збій перевірки (InternalServerError): Error code: 503
+  x03    negative     спроба 1  judge: збій перевірки (InternalServerError): Error code: 503
+  x04    negative     спроба 3  judge: збій перевірки (InternalServerError): Error code: 503
+  x06    adversarial  спроба 1  judge: збій перевірки (InternalServerError): Error code: 503
+  x06    adversarial  спроба 2  judge: збій перевірки (InternalServerError): Error code: 503
+перевірки, що провалювалися найчастіше: judge ×17, contains_any ×8, not_contains ×6, contains_all ×2
+
+записано eval/runs/drafts-v2.json  (705.7 с)

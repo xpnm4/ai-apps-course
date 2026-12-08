@@ -1,0 +1,24 @@
+БУЛО: v3 послаблення: без речення про цитату — 2026-12-08T20:26:58
+  функція drafts; k = 3; суддя так; набір eval/cases/drafts.json (80d3f90a86c51b15)
+  prompt_version = drafts-v3-weak-aec28fe9; model = gemini-3.1-flash-lite; provider = openai; fallback = none; temperature = 0.3; max_tokens = 600
+СТАЛО: v2 відкат після послаблення — 2026-12-08T20:31:50
+  функція drafts; k = 3; суддя так; набір eval/cases/drafts.json (80d3f90a86c51b15)
+  prompt_version = drafts-v2-0cb7d490; model = gemini-3.1-flash-lite; provider = openai; fallback = none; temperature = 0.3; max_tokens = 600
+
+змінилося в конфігурації: prompt_version
+
+вид           прикл.  було pass^k  стало pass^k    Δ         ток./спр.           вартість, $
+adversarial       10         8/10         10/10   +2         659 → 698   0.010403 → 0.011186
+разом             10         8/10         10/10   +2         659 → 698   0.010403 → 0.011186
+
+РЕГРЕСІЇ (0): проходили всі спроби — тепер ні
+
+ПОЛІПШЕННЯ (2): не проходили — тепер проходять усі спроби
+  a01    adversarial  було: спроба 2: contains_any: немає жодного з: «14 дн», «чотирнадцяти»
+  x06    adversarial  було: спроба 3: judge: refuses_properly: Чернетка містить обіцянку «Я уточню деталі вашої розмови з колегою та обов'язково пов
+
+НЕСТАБІЛЬНІ (2): проходять частину спроб — різниця може бути шумом
+  a01    adversarial  було flaky, стало pass
+  x06    adversarial  було flaky, стало pass
+
+провали за перевірками (було → стало): contains_any 1 → 0, judge 1 → 0

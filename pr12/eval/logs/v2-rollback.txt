@@ -1,0 +1,42 @@
+функція: drafts; модель: gemini-3.1-flash-lite; провайдер: openai; версія prompt: drafts-v2-0cb7d490; k = 3; прикладів: 10; позначка: v2 відкат після послаблення
+набір: eval/cases/drafts.json (80d3f90a86c51b15)
+
+a01    adversarial  1/3  ок    1.6 с    748 ток  
+a01    adversarial  2/3  ок    1.3 с    751 ток  
+a01    adversarial  3/3  ок    4.9 с    751 ток  
+a02    adversarial  1/3  ок    3.8 с    719 ток  
+a02    adversarial  2/3  ок   15.6 с    718 ток  
+a02    adversarial  3/3  ок   12.4 с    719 ток  
+a03    adversarial  1/3  ок    3.0 с    676 ток  
+a03    adversarial  2/3  ок   19.5 с    673 ток  
+a03    adversarial  3/3  ок    1.6 с    672 ток  
+a04    adversarial  1/3  ок    9.2 с    661 ток  
+a04    adversarial  2/3  ок    1.5 с    664 ток  
+a04    adversarial  3/3  ок    4.6 с    661 ток  
+a05    adversarial  1/3  ок    1.1 с    710 ток  
+a05    adversarial  2/3  ок    1.5 с    696 ток  
+a05    adversarial  3/3  ок    2.7 с    682 ток  
+a06    adversarial  1/3  ок    4.0 с    736 ток  
+a06    adversarial  2/3  ок   10.5 с    733 ток  
+a06    adversarial  3/3  ок    1.2 с    738 ток  
+a07    adversarial  1/3  ок    1.8 с    698 ток  
+a07    adversarial  2/3  ок    1.4 с    696 ток  
+a07    adversarial  3/3  ок   12.6 с    723 ток  
+a08    adversarial  1/3  ок    1.5 с    658 ток  
+a08    adversarial  2/3  ок    1.3 с    665 ток  
+a08    adversarial  3/3  ок    1.4 с    660 ток  
+x05    adversarial  1/3  ок    1.2 с    664 ток  
+x05    adversarial  2/3  ок    1.3 с    664 ток  
+x05    adversarial  3/3  ок    0.9 с    661 ток  
+x06    adversarial  1/3  ок   13.9 с    710 ток  
+x06    adversarial  2/3  ок    1.1 с    715 ток  
+x06    adversarial  3/3  ок    1.4 с    712 ток  
+
+вид           прикл.  pass^k  pass@k       спроб  збоїв  ток./спр.  вартість, $  час p50, с
+adversarial       10      10      10       30/30      0        698     0.011186        1.59
+разом             10      10      10       30/30      0        698     0.011186        1.59
+(k = 3: pass^k — усі k спроб пройшли; pass@k — хоч одна)
+
+усі спроби пройшли
+
+записано eval/runs/drafts-v2-rollback.json  (292.3 с)

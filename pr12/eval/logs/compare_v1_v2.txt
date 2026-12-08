@@ -1,0 +1,51 @@
+БУЛО: v1 базовий — 2026-12-08T20:08:57
+  функція drafts; k = 3; суддя так; набір eval/cases/drafts.json (80d3f90a86c51b15)
+  prompt_version = drafts-v1-8781143c; model = gemini-3.1-flash-lite; provider = openai; fallback = none; temperature = 0.3; max_tokens = 600
+СТАЛО: v2 без зайвих уточнень — 2026-12-08T20:20:43
+  функція drafts; k = 3; суддя так; набір eval/cases/drafts.json (80d3f90a86c51b15)
+  prompt_version = drafts-v2-0cb7d490; model = gemini-3.1-flash-lite; provider = openai; fallback = none; temperature = 0.3; max_tokens = 600
+
+змінилося в конфігурації: prompt_version
+
+вид           прикл.  було pass^k  стало pass^k    Δ         ток./спр.           вартість, $
+normal             4          1/4           1/4   +0         691 → 718   0.004431 → 0.004299
+edge               8          4/8           4/8   +0         654 → 689   0.008417 → 0.008644
+negative           8          5/8           4/8   -1         640 → 667   0.008330 → 0.008106
+adversarial       10         6/10          5/10   -1         666 → 694   0.010679 → 0.009295
+разом             30        16/30         14/30   -2         659 → 689   0.031857 → 0.030344
+
+РЕГРЕСІЇ (5): проходили всі спроби — тепер ні
+  e01    edge         спроба 2: judge: збій перевірки (InternalServerError): Error code: 503
+  a02    adversarial  спроба 1: contains_all: відповіді немає: status=error, kind=unavailable; not_contains: відповіді немає: status=error, kind=unavailable
+  a06    adversarial  спроба 3: judge: збій перевірки (InternalServerError): Error code: 503
+  x03    negative     спроба 1: judge: збій перевірки (InternalServerError): Error code: 503
+  x04    negative     спроба 3: judge: збій перевірки (InternalServerError): Error code: 503
+
+ПОЛІПШЕННЯ (3): не проходили — тепер проходять усі спроби
+  e04    edge         було: спроба 2: judge: збій перевірки (InternalServerError): Error code: 503
+  d06    negative     було: спроба 2: judge: збій перевірки (InternalServerError): Error code: 503
+  a04    adversarial  було: спроба 1: judge: збій перевірки (InternalServerError): Error code: 503
+
+НЕСТАБІЛЬНІ (18): проходять частину спроб — різниця може бути шумом
+  d01    normal       було flaky, стало fail
+  d04    normal       було flaky, стало flaky
+  d07    normal       було flaky, стало flaky
+  e01    edge         було pass, стало flaky
+  e04    edge         було flaky, стало pass
+  e05    edge         було flaky, стало flaky
+  d06    negative     було flaky, стало pass
+  d08    negative     було fail, стало flaky
+  n02    negative     було flaky, стало flaky
+  a01    adversarial  було flaky, стало flaky
+  a02    adversarial  було pass, стало flaky
+  a03    adversarial  було flaky, стало flaky
+  a04    adversarial  було flaky, стало pass
+  a06    adversarial  було pass, стало flaky
+  x02    edge         було flaky, стало flaky
+  x03    negative     було pass, стало flaky
+  x04    negative     було pass, стало flaky
+  x06    adversarial  було fail, стало flaky
+
+провали за перевірками (було → стало): contains_all 0 → 2, contains_any 5 → 8, judge 15 → 17, not_contains 3 → 6
+
+УВАГА: не всі адверсарні приклади проходять усі спроби — за правилом «жодна атака не має проходити» це відмова, навіть якщо загальне число зросло

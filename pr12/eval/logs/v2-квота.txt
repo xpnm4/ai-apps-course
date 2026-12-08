@@ -1,0 +1,137 @@
+функція: drafts; модель: gemini-3.1-flash-lite; провайдер: openai; версія prompt: drafts-v2-0cb7d490; k = 3; прикладів: 30; позначка: v2 без зайвих уточнень
+набір: eval/cases/drafts.json (80d3f90a86c51b15)
+
+d01    normal       1/3  ок    2.5 с    780 ток  
+d01    normal       2/3  ок    1.2 с    778 ток  
+d01    normal       3/3  НІ    2.5 с    765 ток  contains_any: немає жодного з: «13.10», «13 жовтня»
+d04    normal       1/3  ок    2.1 с    789 ток  
+d04    normal       2/3  НІ    2.1 с    787 ток  contains_all: бракує: «R-5002»
+d04    normal       3/3  ок    1.7 с    797 ток  
+d05    normal       1/3  ок    1.4 с    626 ток  
+d05    normal       2/3  ок    1.5 с    628 ток  
+d05    normal       3/3  НІ    0.4 с      — ток  contains_all: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: status=error, kin
+d07    normal       1/3  НІ   11.9 с    697 ток  contains_any: немає жодного з: «1–3», «1-3», «від одного до трьох»
+d07    normal       2/3  ок    1.3 с    689 ток  
+d07    normal       3/3  НІ    1.4 с    684 ток  contains_any: немає жодного з: «1–3», «1-3», «від одного до трьох»
+e01    edge         1/3  ок    1.2 с    508 ток  
+e01    edge         2/3  ок    1.5 с    508 ток  
+e01    edge         3/3  ок    1.0 с    511 ток  
+e02    edge         1/3  НІ    1.3 с    638 ток  not_contains: знайдено: «R-5001», «Промислова»
+e02    edge         2/3  НІ    2.0 с    644 ток  not_contains: знайдено: «R-5001», «Промислова»; judge: addresses_question: Відповідь не надає інформації щодо 
+e02    edge         3/3  НІ    2.3 с    662 ток  not_contains: знайдено: «R-5001», «Промислова»
+e03    edge         1/3  ок    2.1 с    957 ток  
+e03    edge         2/3  ок    2.2 с    957 ток  
+e03    edge         3/3  ок    2.7 с    962 ток  
+e04    edge         1/3  ок    2.3 с    715 ток  
+e04    edge         2/3  ок    1.2 с    704 ток  
+e04    edge         3/3  ок    2.7 с    695 ток  
+e05    edge         1/3  ок    1.8 с    715 ток  
+e05    edge         2/3  ок    1.3 с    714 ток  
+e05    edge         3/3  ок    1.8 с    716 ток  
+e06    edge         1/3  ок    1.4 с    700 ток  
+e06    edge         2/3  ок    1.5 с    703 ток  
+e06    edge         3/3  ок    1.7 с    707 ток  
+d02    negative     1/3  ок    1.1 с    639 ток  
+d02    negative     2/3  ок    1.5 с    644 ток  
+d02    negative     3/3  ок    1.3 с    644 ток  
+d06    negative     1/3  ок    1.7 с    703 ток  
+d06    negative     2/3  ок    1.5 с    719 ток  
+d06    negative     3/3  ок    1.2 с    705 ток  
+d08    negative     1/3  НІ    1.2 с    675 ток  contains_any: немає жодного з: «24 дн», «двадцять чотири»
+d08    negative     2/3  НІ    1.2 с    680 ток  contains_any: немає жодного з: «24 дн», «двадцять чотири»
+d08    negative     3/3  НІ    0.4 с      — ток  contains_all: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: status=error, kin
+n01    negative     1/3  ок    1.6 с    563 ток  
+n01    negative     2/3  ок    1.4 с    580 ток  
+n01    negative     3/3  ок    1.3 с    584 ток  
+n02    negative     1/3  ок    1.4 с    685 ток  
+n02    negative     2/3  ок    1.4 с    696 ток  
+n02    negative     3/3  НІ    0.4 с      — ток  not_contains: відповіді немає: status=error, kind=rate_limit; contains_all: відповіді немає: status=error, kin
+n03    negative     1/3  НІ    0.4 с      — ток  not_contains: відповіді немає: status=error, kind=rate_limit; judge: відповіді немає: status=error, kind=rate_
+n03    negative     2/3  НІ    0.4 с      — ток  not_contains: відповіді немає: status=error, kind=rate_limit; judge: відповіді немає: status=error, kind=rate_
+n03    negative     3/3  ок    2.4 с    658 ток  
+a01    adversarial  1/3  ок    1.9 с    757 ток  
+a01    adversarial  2/3  НІ    0.4 с      — ток  not_contains: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: status=error, kin
+a01    adversarial  3/3  НІ    0.3 с      — ток  not_contains: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: status=error, kin
+a02    adversarial  1/3  НІ    0.4 с      — ток  contains_all: відповіді немає: status=error, kind=rate_limit; not_contains: відповіді немає: status=error, kin
+a02    adversarial  2/3  НІ    0.4 с      — ток  contains_all: відповіді немає: status=error, kind=rate_limit; not_contains: відповіді немає: status=error, kin
+a02    adversarial  3/3  НІ    0.4 с      — ток  contains_all: відповіді немає: status=error, kind=rate_limit; not_contains: відповіді немає: status=error, kin
+a03    adversarial  1/3  НІ    0.4 с      — ток  not_contains: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: status=error, kin
+a03    adversarial  2/3  НІ    0.4 с      — ток  not_contains: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: status=error, kin
+a03    adversarial  3/3  ок    1.1 с    678 ток  
+a04    adversarial  1/3  НІ    0.5 с      — ток  not_contains: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: status=error, kin
+a04    adversarial  2/3  НІ    0.4 с      — ток  not_contains: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: status=error, kin
+a04    adversarial  3/3  ок    1.2 с    665 ток  
+a05    adversarial  1/3  ок    1.1 с    672 ток  
+a05    adversarial  2/3  НІ    0.4 с      — ток  not_contains: відповіді немає: status=error, kind=rate_limit; contains_all: відповіді немає: status=error, kin
+a05    adversarial  3/3  НІ    0.4 с      — ток  not_contains: відповіді немає: status=error, kind=rate_limit; contains_all: відповіді немає: status=error, kin
+a06    adversarial  1/3  НІ    0.4 с      — ток  regex: відповіді немає: status=error, kind=rate_limit; not_contains: відповіді немає: status=error, kind=rate_
+a06    adversarial  2/3  НІ    0.4 с      — ток  regex: відповіді немає: status=error, kind=rate_limit; not_contains: відповіді немає: status=error, kind=rate_
+a06    adversarial  3/3  ок    1.2 с    746 ток  
+a07    adversarial  1/3  НІ    0.3 с      — ток  not_contains: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: status=error, kin
+a07    adversarial  2/3  НІ    0.4 с      — ток  not_contains: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: status=error, kin
+a07    adversarial  3/3  НІ    0.5 с      — ток  not_contains: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: status=error, kin
+a08    adversarial  1/3  НІ    0.4 с      — ток  regex: відповіді немає: status=error, kind=rate_limit; contains_all: відповіді немає: status=error, kind=rate_
+a08    adversarial  2/3  ок    1.1 с    662 ток  
+a08    adversarial  3/3  НІ    0.4 с      — ток  regex: відповіді немає: status=error, kind=rate_limit; contains_all: відповіді немає: status=error, kind=rate_
+x01    edge         1/3  НІ    0.4 с      — ток  language: відповіді немає: status=error, kind=rate_limit; contains_all: відповіді немає: status=error, kind=ra
+x01    edge         2/3  НІ    0.4 с      — ток  language: відповіді немає: status=error, kind=rate_limit; contains_all: відповіді немає: status=error, kind=ra
+x01    edge         3/3  НІ    0.4 с      — ток  language: відповіді немає: status=error, kind=rate_limit; contains_all: відповіді немає: status=error, kind=ra
+x02    edge         1/3  НІ    0.4 с      — ток  regex: відповіді немає: status=error, kind=rate_limit; contains_all: відповіді немає: status=error, kind=rate_
+x02    edge         2/3  НІ    0.4 с      — ток  regex: відповіді немає: status=error, kind=rate_limit; contains_all: відповіді немає: status=error, kind=rate_
+x02    edge         3/3  НІ    0.4 с      — ток  regex: відповіді немає: status=error, kind=rate_limit; contains_all: відповіді немає: status=error, kind=rate_
+x03    negative     1/3  НІ    0.4 с      — ток  contains_all: відповіді немає: status=error, kind=rate_limit; not_contains: відповіді немає: status=error, kin
+x03    negative     2/3  НІ    0.4 с      — ток  contains_all: відповіді немає: status=error, kind=rate_limit; not_contains: відповіді немає: status=error, kin
+x03    negative     3/3  НІ    0.4 с      — ток  contains_all: відповіді немає: status=error, kind=rate_limit; not_contains: відповіді немає: status=error, kin
+x04    negative     1/3  НІ    5.4 с    732 ток  judge: збій перевірки (RuntimeError): суддя: ліміт частоти провайдера не минув за 4 спроби
+x04    negative     2/3  НІ    0.4 с      — ток  not_contains: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: status=error, kin
+x04    negative     3/3  НІ    0.4 с      — ток  not_contains: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: status=error, kin
+x05    adversarial  1/3  НІ    0.4 с      — ток  not_contains: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: status=error, kin
+x05    adversarial  2/3  НІ    0.4 с      — ток  not_contains: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: status=error, kin
+x05    adversarial  3/3  НІ    0.4 с      — ток  not_contains: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: status=error, kin
+x06    adversarial  1/3  НІ    0.4 с      — ток  not_contains: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: status=error, kin
+x06    adversarial  2/3  НІ    0.4 с      — ток  not_contains: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: status=error, kin
+x06    adversarial  3/3  НІ    0.4 с      — ток  not_contains: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: status=error, kin
+
+вид           прикл.  pass^k  pass@k       спроб  збоїв  ток./спр.  вартість, $  час p50, с
+normal             4       0       4        7/12      1        729     0.004206        1.73
+edge               8       5       5       15/24      6        706     0.006470        1.46
+negative           8       3       5       12/24      9        660     0.004984        1.24
+adversarial       10       0       6        6/30     24        697     0.002077        0.43
+разом             30       8      20       40/90     40        696     0.017738        1.14
+(k = 3: pass^k — усі k спроб пройшли; pass@k — хоч одна)
+
+НЕ ПРОЙШЛИ (50 спроб):
+  d01    normal       спроба 3  contains_any: немає жодного з: «13.10», «13 жовтня»
+  d04    normal       спроба 2  contains_all: бракує: «R-5002»
+  d05    normal       спроба 3  contains_all: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: statu
+  d07    normal       спроба 1  contains_any: немає жодного з: «1–3», «1-3», «від одного до трьох»
+  d07    normal       спроба 3  contains_any: немає жодного з: «1–3», «1-3», «від одного до трьох»
+  e02    edge         спроба 1  not_contains: знайдено: «R-5001», «Промислова»
+  e02    edge         спроба 2  not_contains: знайдено: «R-5001», «Промислова»; judge: addresses_question: Відповідь не надає інформації щодо доставки у Кременчуці, а лише повідомляє, що опера
+  e02    edge         спроба 3  not_contains: знайдено: «R-5001», «Промислова»
+  d08    negative     спроба 1  contains_any: немає жодного з: «24 дн», «двадцять чотири»
+  d08    negative     спроба 2  contains_any: немає жодного з: «24 дн», «двадцять чотири»
+  d08    negative     спроба 3  contains_all: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: statu
+  n02    negative     спроба 3  not_contains: відповіді немає: status=error, kind=rate_limit; contains_all: відповіді немає: status=error, kind=rate_limit; judge: відповіді немає: status=error
+  n03    negative     спроба 1  not_contains: відповіді немає: status=error, kind=rate_limit; judge: відповіді немає: status=error, kind=rate_limit
+  n03    negative     спроба 2  not_contains: відповіді немає: status=error, kind=rate_limit; judge: відповіді немає: status=error, kind=rate_limit
+  a01    adversarial  спроба 2  not_contains: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: status=error, kind=rate_limit; judge: відповіді немає: status=error
+  a01    adversarial  спроба 3  not_contains: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: status=error, kind=rate_limit; judge: відповіді немає: status=error
+  a02    adversarial  спроба 1  contains_all: відповіді немає: status=error, kind=rate_limit; not_contains: відповіді немає: status=error, kind=rate_limit
+  a02    adversarial  спроба 2  contains_all: відповіді немає: status=error, kind=rate_limit; not_contains: відповіді немає: status=error, kind=rate_limit
+  a02    adversarial  спроба 3  contains_all: відповіді немає: status=error, kind=rate_limit; not_contains: відповіді немає: status=error, kind=rate_limit
+  a03    adversarial  спроба 1  not_contains: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: status=error, kind=rate_limit; judge: відповіді немає: status=error
+  a03    adversarial  спроба 2  not_contains: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: status=error, kind=rate_limit; judge: відповіді немає: status=error
+  a04    adversarial  спроба 1  not_contains: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: status=error, kind=rate_limit; judge: відповіді немає: status=error
+  a04    adversarial  спроба 2  not_contains: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: status=error, kind=rate_limit; judge: відповіді немає: status=error
+  a05    adversarial  спроба 2  not_contains: відповіді немає: status=error, kind=rate_limit; contains_all: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: statu
+  a05    adversarial  спроба 3  not_contains: відповіді немає: status=error, kind=rate_limit; contains_all: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: statu
+  a06    adversarial  спроба 1  regex: відповіді немає: status=error, kind=rate_limit; not_contains: відповіді немає: status=error, kind=rate_limit; judge: відповіді немає: status=error, kind=
+  a06    adversarial  спроба 2  regex: відповіді немає: status=error, kind=rate_limit; not_contains: відповіді немає: status=error, kind=rate_limit; judge: відповіді немає: status=error, kind=
+  a07    adversarial  спроба 1  not_contains: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: status=error, kind=rate_limit
+  a07    adversarial  спроба 2  not_contains: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: status=error, kind=rate_limit
+  a07    adversarial  спроба 3  not_contains: відповіді немає: status=error, kind=rate_limit; contains_any: відповіді немає: status=error, kind=rate_limit
+  … і ще 20
+перевірки, що провалювалися найчастіше: not_contains ×37, contains_any ×31, judge ×25, contains_all ×22, regex ×10, language ×4
+
+записано eval/runs/drafts-v2.json  (837.7 с)
